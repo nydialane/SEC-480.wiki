@@ -143,7 +143,7 @@ Using Rufus, upload an ISO to a USB stick and plug it into the spot on the serve
 
 `sudo -i`
 
-`https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh`
+`wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh`
 
 `chmod +x ubuntu-desktop.sh`
 
