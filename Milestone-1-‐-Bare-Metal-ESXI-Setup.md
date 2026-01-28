@@ -174,7 +174,17 @@ Using Rufus, upload an ISO to a USB stick and plug it into the spot on the serve
 
 * Named xubuntu-wan administrative user
 
+`sudo echo ok`
+
+and/or
+
+'id'
+
+should show sudo
+
 * Your IP is 10.0.17.100
+
+`ip a`
 
 * browse to or curl champlain.edu
 
