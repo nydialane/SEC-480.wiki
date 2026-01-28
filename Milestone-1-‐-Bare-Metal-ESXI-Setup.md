@@ -32,15 +32,31 @@ Create a new port group and connect to the previously created virtual switch:
 
 <img width="841" height="150" alt="image" src="https://github.com/user-attachments/assets/43ecbd2a-ee99-40ec-9a6b-af87172e576b" />
 
+Upload the ISOs:
+
+<img width="832" height="531" alt="image" src="https://github.com/user-attachments/assets/545a6811-b6f4-44d7-b80c-e4bf9f46457d" />
+
+<img width="846" height="477" alt="image" src="https://github.com/user-attachments/assets/999ad0c4-fd3b-48c8-b7b6-382aaf3f3c80" />
 
 Create a MGMT VM:
 
+<img width="837" height="525" alt="image" src="https://github.com/user-attachments/assets/81fcced1-69e4-4ef7-9cf3-1bb121f881e8" />
 
+<img width="838" height="534" alt="image" src="https://github.com/user-attachments/assets/7933e53d-1609-43d5-b4a9-62ba8916c2ec" />
 
+<img width="840" height="521" alt="image" src="https://github.com/user-attachments/assets/ccb2a385-f013-436a-986b-0a8d9630c571" />
 
 Create FW VM:
 
+<img width="836" height="530" alt="image" src="https://github.com/user-attachments/assets/163282a0-4061-449c-b316-f9863c5c2b1f" />
 
+<img width="776" height="300" alt="image" src="https://github.com/user-attachments/assets/02a5c854-897b-47e5-ad08-940dd86d6060" />
+
+<img width="842" height="381" alt="image" src="https://github.com/user-attachments/assets/4e2f5a04-3821-4f1b-ab2d-b46628e594b4" />
+
+<img width="829" height="530" alt="image" src="https://github.com/user-attachments/assets/2d263dff-734d-4d28-a73f-689648fe1103" />
+
+<img width="840" height="222" alt="image" src="https://github.com/user-attachments/assets/a473b837-5011-4a60-ac8c-38cc9d2a5ea4" />
 
 
 
