@@ -134,9 +134,47 @@ Using Rufus, upload an ISO to a USB stick and plug it into the spot on the serve
 
 `save`
 
+## On MGMT: 
+
+<img width="831" height="566" alt="image" src="https://github.com/user-attachments/assets/394ecb85-9fb3-4437-8027-55a78bb2c4cb" />
 
 
+<img width="868" height="600" alt="image" src="https://github.com/user-attachments/assets/2bf78eef-d0f0-4ca7-837e-b0d671ab8e2e" />
+
+`sudo -i`
+
+`https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh`
+
+`chmod +x ubuntu-desktop.sh`
+
+`./ubuntu-desktop.sh`
 
 
+* Make sure the box's network adapter is on VM network or this will not work
 
+<img width="846" height="667" alt="image" src="https://github.com/user-attachments/assets/f4598cb5-2338-451d-a698-e8c465574a70" />
+
+### Once off, set the CD/DVD drive to Host Device 
+
+<img width="842" height="674" alt="image" src="https://github.com/user-attachments/assets/d7571be7-f78f-46ff-bea3-ee187c182f92" />
+
+### Set network adapter to 480-internal
+
+<img width="837" height="663" alt="image" src="https://github.com/user-attachments/assets/bc4da247-a9a0-4e38-9b5b-6cf5775f472f" />
+
+### create a privileged user
+
+<img width="718" height="505" alt="image" src="https://github.com/user-attachments/assets/b8770be2-d216-4cb4-8b25-e85ac1dc985b" />
+
+# Deliverables
+
+* from xubuntu-wan tracepath to champlain.edu with 4 hops, print out the IP address as well (see switches in video)
+
+`tracepath -bm 4 champlain.edu`
+
+* Named xubuntu-wan administrative user
+
+* Your IP is 10.0.17.100
+
+* browse to or curl champlain.edu
 
