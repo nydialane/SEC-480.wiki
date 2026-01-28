@@ -58,6 +58,38 @@ Create FW VM:
 
 <img width="840" height="222" alt="image" src="https://github.com/user-attachments/assets/a473b837-5011-4a60-ac8c-38cc9d2a5ea4" />
 
+On fw:
+
+`show interfaces`
+
+`delete interfaces ethernet eth0 hw-id`
+
+`delete interfaces ethernet eth1 hw-id`
+
+`commit`
+
+`save`
+
+`set interfaces ethernet eth0 address dhcp`
+
+`set service ssh listen-address 0.0.0.0`
+
+`commit`
+
+`save`
+
+`exit`
+
+`poweroff`
+
+Once off, set the CD/DVD drive to Host Device 
+
+<img width="710" height="509" alt="image" src="https://github.com/user-attachments/assets/7defde13-274d-4938-853b-e5dff3d80a25" />
+
+
+Take a snapshot
+
+<img width="571" height="386" alt="image" src="https://github.com/user-attachments/assets/2523a7bb-b141-4546-b125-32bb64e643f2" />
 
 
 
