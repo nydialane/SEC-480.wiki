@@ -16,29 +16,29 @@
 Using Rufus, upload an ISO to a USB stick and plug it into the spot on the server rack that correlates with your host. Mine was super13. Install ESXi and access the server via IP address. Mine being https://192.168.3.213 
 
 
-Create a new datastore and select the open drive:
+## Create a new datastore and select the open drive:
 
 <img width="839" height="143" alt="image" src="https://github.com/user-attachments/assets/2395742a-e7f6-45e4-a615-b026569ec2ec" />
 
-Create a new virtual switch and make sure to hit the x to remove the uplink:
+## Create a new virtual switch and make sure to hit the x to remove the uplink:
 
 <img width="842" height="214" alt="image" src="https://github.com/user-attachments/assets/f4f130a4-c1da-49e6-9e1c-74ba9f5016b9" />
 
 <img width="717" height="310" alt="image" src="https://github.com/user-attachments/assets/c52ae5b3-a584-472b-8f3a-1d163c33beac" />
 
-Create a new port group and connect to the previously created virtual switch:
+## Create a new port group and connect to the previously created virtual switch:
 
 <img width="640" height="406" alt="image" src="https://github.com/user-attachments/assets/2cf9a864-386c-4acf-9beb-b8745ba966a7" />
 
 <img width="841" height="150" alt="image" src="https://github.com/user-attachments/assets/43ecbd2a-ee99-40ec-9a6b-af87172e576b" />
 
-Upload the ISOs:
+## Upload the ISOs:
 
 <img width="832" height="531" alt="image" src="https://github.com/user-attachments/assets/545a6811-b6f4-44d7-b80c-e4bf9f46457d" />
 
 <img width="846" height="477" alt="image" src="https://github.com/user-attachments/assets/999ad0c4-fd3b-48c8-b7b6-382aaf3f3c80" />
 
-Create a MGMT VM:
+## Create a MGMT VM:
 
 <img width="837" height="525" alt="image" src="https://github.com/user-attachments/assets/81fcced1-69e4-4ef7-9cf3-1bb121f881e8" />
 
@@ -46,7 +46,7 @@ Create a MGMT VM:
 
 <img width="840" height="521" alt="image" src="https://github.com/user-attachments/assets/ccb2a385-f013-436a-986b-0a8d9630c571" />
 
-Create FW VM:
+## Create FW VM:
 
 <img width="836" height="530" alt="image" src="https://github.com/user-attachments/assets/163282a0-4061-449c-b316-f9863c5c2b1f" />
 
@@ -58,7 +58,7 @@ Create FW VM:
 
 <img width="840" height="222" alt="image" src="https://github.com/user-attachments/assets/a473b837-5011-4a60-ac8c-38cc9d2a5ea4" />
 
-On fw:
+### On fw:
 
 `show interfaces`
 
@@ -82,15 +82,57 @@ On fw:
 
 `poweroff`
 
-Once off, set the CD/DVD drive to Host Device 
+### Once off, set the CD/DVD drive to Host Device 
 
 <img width="710" height="509" alt="image" src="https://github.com/user-attachments/assets/7defde13-274d-4938-853b-e5dff3d80a25" />
 
 
-Take a snapshot
+### Take a snapshot
 
 <img width="571" height="386" alt="image" src="https://github.com/user-attachments/assets/2523a7bb-b141-4546-b125-32bb64e643f2" />
 
+`show interfaces`
+
+`configure`
+
+`delete interfaces ethernet eth0 address dhcp`
+
+`set interfaces ethernet eth0 address 192.168.3.23/24 [fw-eth0 IP]`
+
+`commit`
+
+`save`
+
+`ping 192.168.3.250 [default gateway for the Freeman lab]`
+
+`set protocols static route 0.0.0.0/0 next-hop 192.168.3.250`
+
+`set interfaces ethernet eth0 description CYBERLAB`
+
+`set interfaces ethernet eth1 description 480-WAN`
+
+`set interfaces ethernet eth1 address 10.0.17.2/24 [fw-eth1 IP]`
+`set system name-server 192.168.4.4`
+
+`set system name-server 192.168.4.5`
+
+`set service dns forwarding listen-address 10.0.17.2`
+
+`set service dns forwarding allow-from 10.0.17.0/24`
+
+`set service dns forwarding system`
+
+`set nat source rule 10 source address 10.0.17.0/24`
+
+`set nat source rule 10 outbound-interface eth0`
+
+`set nat source rule 10 translation address masquerade`
+
+`set system host-name 480-fw-nydia`
+
+`commit`
+
+`save`
 
 
 
