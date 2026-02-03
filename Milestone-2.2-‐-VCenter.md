@@ -4,16 +4,23 @@ Change the MGMT box to point the CD/DVD drive to the VMware-VCSA file in the Dat
 
 MAKE SURE YOU HIT CONNECT
 
-# go into the new
-cd /media/nydia/VMware\ VCSA/
+Change network settings for DNS servers and domain:
 
-# get to the installer 
+|
+<img width="661" height="314" alt="image" src="https://github.com/user-attachments/assets/6995cd1b-b83c-492b-8775-2c7e0b4c15e4" />
 
-cd vsca-ui-installer/lin64
 
-# run the installer
 
-./installer --no-sandbox
+``# go into the new``
+``cd /media/nydia/VMware\ VCSA/``
+
+``# get to the installer ``
+
+``cd vsca-ui-installer/lin64``
+
+``# run the installer``
+
+``./installer --no-sandbox``
 
 
 Click **Install**
