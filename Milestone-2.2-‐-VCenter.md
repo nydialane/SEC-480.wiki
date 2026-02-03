@@ -32,4 +32,24 @@ Continue until the "Vcenter Server deployment target" screen
 
 Accept the certificate 
 
+Check that there is a proper connection by doing nslookup against the box
+
+<img width="430" height="81" alt="image" src="https://github.com/user-attachments/assets/8e331cc9-c8a3-46c1-bb82-c85d0c9be710" />
+
 On the "Set up vCenter Server VM" 
+
+Tiny deployment -> Select datastore 
+
+* datastore2
+* Enable Thin Disk Mode
+
+Configure network settings
+
+<img width="1043" height="825" alt="image" src="https://github.com/user-attachments/assets/50d2063c-0065-413b-bf52-d2b57f3293f5" />
+
+10.0.17.3 -> vCenter record
+
+10.0.17.2 -> VYOS firewall
+
+10.0.17.4 -> dc1 DNS server
+
