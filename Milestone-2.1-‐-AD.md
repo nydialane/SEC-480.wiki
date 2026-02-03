@@ -134,7 +134,67 @@ Add-DnsServerResourceRecordPtr -Name "<LastOctet>" -ZoneName "17.0.10.in-addr.ar
 
 <img width="703" height="47" alt="image" src="https://github.com/user-attachments/assets/64eca99b-634c-406f-b7b2-29600bda261e" />
 
-
+* Completed PTR records
 
 <img width="700" height="126" alt="image" src="https://github.com/user-attachments/assets/47330100-0e08-4445-8415-56c8fb80c613" />
 
+* Completed A records
+
+<img width="703" height="264" alt="image" src="https://github.com/user-attachments/assets/d7806abd-3411-475e-a534-1e98e022abd9" />
+
+## Enable Remote Desktop via powershell:
+
+* On the SSH session into AD -
+
+`Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
+
+`Enable-NetFirewallRule -DisplayGroup "Remote Desktop"`
+
+<img width="702" height="31" alt="image" src="https://github.com/user-attachments/assets/5aacc6ab-6809-4f25-8196-f151226db5ca" />
+
+### Install RDP Client on MGMT (Remmina):
+
+`Sudo apt update`
+
+`Sudo apt upgrade`
+
+`sudo apt-add-repository ppa:remmina-ppa-team/remmina-next`
+
+`sudo apt install remmina remmina-plugin-rdp remmina-plugin-secret`
+
+<img width="498" height="317" alt="image" src="https://github.com/user-attachments/assets/1a144ea3-dbab-4323-bd84-47af9221d541" />
+
+* Create RDP connection for dc1:
+
+<img width="701" height="438" alt="image" src="https://github.com/user-attachments/assets/5907afac-670d-43bb-9d58-232d33e6fa99" />
+
+Save and connect -> accept certificate
+
+<img width="701" height="571" alt="image" src="https://github.com/user-attachments/assets/934aa3cd-d1ec-4ce9-a46b-c8787e6519cd" />
+
+### SSH from MGMT to Windows Server for DHCP Setup -
+
+`# install dhcp`
+`Install-WindowsFeature -Name DHCP -IncludeManagementTools`
+
+`# check if working`
+
+`Get-WindowsFeature -Name DHCP`
+
+
+`# Create the DHCP Zone`
+
+`Add-DhcpServerv4Scope -Name "dhcpscope1" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 | Set-DhcpServerv4OptionValue -DnsServer "10.0.17.4" -Router 10.0.17.2 -DnsDomain "nydia.local"`
+
+
+`# Add the DHCP server to the DC`
+
+`Add-DhcpServerInDC -DnsName firstname.local -IpAddress 10.0.17.2`
+
+`# Restart DHCP`
+
+`Restart-service dhcpserver`
+
+* Check things worked 
+
+<img width="704" height="398" alt="image" src="https://github.com/user-attachments/assets/993a252d-1d4b-4fdb-9321-1ed5d76815c5" />
