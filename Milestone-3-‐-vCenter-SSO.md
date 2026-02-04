@@ -13,3 +13,5 @@ Configuration -> Active Directory Domain -> Join AD
 <img width="1284" height="706" alt="image" src="https://github.com/user-attachments/assets/2dbc3447-ca53-4800-8a6f-1eb161eb7ee3" />
 
 
+Insert the yourname-adm username and password for AD -> next
+
