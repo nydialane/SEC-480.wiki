@@ -67,4 +67,4 @@ switch to the yourname.local domain to search for the -adm account + domain admi
 
 [AD join](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vcenter-configuration/configuring-vcenter-server-using-the-vsphere-client/join-or-leave-an-active-directory-domain.html)
 
-
+[Windows time service tool](https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings?tabs=config)
