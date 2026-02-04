@@ -21,7 +21,10 @@ Access the vCenter Server Management via https://vceneter.nydia.local:5480
 
 * back to the server management link - > actions -> reboot
 
+* this can take ~10 mins
+
 <img width="1086" height="386" alt="image" src="https://github.com/user-attachments/assets/ce726aa7-f389-4e70-87d1-b25595ea6b07" />
+
 
 
 
