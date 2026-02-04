@@ -22,7 +22,7 @@
 
 `$linkedvm = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
 
-`#Create the Full VM`
+* Create the Full VM
 
 `$newvm = New-VM -Name "server.2019.base.v2" -VM $linkedvm -VMHost $vmhost -Datastore $ds`
 
