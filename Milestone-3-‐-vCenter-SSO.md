@@ -50,17 +50,22 @@ switch to the yourname.local domain to search for the -adm account + domain admi
 
 <img width="847" height="388" alt="image" src="https://github.com/user-attachments/assets/9c1339c7-81e5-4ee6-b95d-576e52a4d9d4" />
 
+
+* Configure timezone on AD 
+
+`w32tm /config /manaualpeerlist:"pool.ntp.org" /syncfromflags:manual /update'
+
+`net stop w32time`
+
+`net start w32time`
+
+`w32tm /resync`
+
 * Sign in using your domain admin
 
-<img width="428" height="455" alt="image" src="https://github.com/user-attachments/assets/c2508ac5-3e92-48e2-b890-c841006db5f7" />
+<img width="424" height="399" alt="image" src="https://github.com/user-attachments/assets/557d1dc0-a0b2-4261-a20f-b0b5cdcf3f15" />
 
-
-
-
-
-
-
-
+<img width="1501" height="720" alt="image" src="https://github.com/user-attachments/assets/f53760e6-fb56-4abb-9717-b443ced62f9c" />
 
 
 ## Sources:
