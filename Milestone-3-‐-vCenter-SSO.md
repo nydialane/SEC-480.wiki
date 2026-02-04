@@ -26,6 +26,33 @@ Access the vCenter Server Management via https://vceneter.nydia.local:5480
 <img width="1086" height="386" alt="image" src="https://github.com/user-attachments/assets/ce726aa7-f389-4e70-87d1-b25595ea6b07" />
 
 
+* Add Identity Source
+
+<img width="870" height="449" alt="image" src="https://github.com/user-attachments/assets/091aa2fa-21ab-43b9-bae1-4b8c08074cdd" />
+ 
+* select domain -> set as default -> okay
+
+<img width="883" height="301" alt="image" src="https://github.com/user-attachments/assets/11e03ec5-e138-42ef-aac4-eb85f0239664" />
+
+* Make sure vCenter and AD environment to make sure they are synching to the same NTP server
+
+<img width="1030" height="270" alt="image" src="https://github.com/user-attachments/assets/f8369dfd-ee73-4898-a6ba-57d06a05e1b2" />
+
+* Add yourname.local Domain Admins to the vCenter Administrators group
+
+Singles sign on -> Groups -> Administrators -> Add Members
+
+<img width="1368" height="673" alt="image" src="https://github.com/user-attachments/assets/e4f9e35d-ccec-4f79-b7ac-007f798af040" />
+
+switch to the yourname.local domain to search for the -adm account + domain admins
+
+<img width="853" height="709" alt="image" src="https://github.com/user-attachments/assets/606449a0-1fdd-4804-87e1-ad71604ee1c1" />
+
+<img width="847" height="388" alt="image" src="https://github.com/user-attachments/assets/9c1339c7-81e5-4ee6-b95d-576e52a4d9d4" />
+
+* Sign in using your domain admin
+
+<img width="428" height="455" alt="image" src="https://github.com/user-attachments/assets/c2508ac5-3e92-48e2-b890-c841006db5f7" />
 
 
 
@@ -36,13 +63,7 @@ Access the vCenter Server Management via https://vceneter.nydia.local:5480
 
 
 
-
-
-
-
-
-
-Sources:
+## Sources:
 
 [AD join](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vcenter-configuration/configuring-vcenter-server-using-the-vsphere-client/join-or-leave-an-active-directory-domain.html)
 
