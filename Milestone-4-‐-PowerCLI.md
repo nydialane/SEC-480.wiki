@@ -65,42 +65,34 @@ Base code:
 ```
 ### Source VM
 
-* Stores property of VM into the variable
-
+# Stores property of VM into the variable
 `$vm=Get-VM -Name server.2019.base`
 
-* Pulls snapshot from the name of the snapshot
-
+# Pulls snapshot from the name of the snapshot
 `$snapshot = Get-Snapshot -VM $vm -Name "Base"`
 
-* is going to store the actual ESXi host properties
-
+# is going to store the actual ESXi host properties
 `$vmhost = Get-VMHost -Name "esxi1.range.local"`
 
-* ds = datastore, look for the name specifically a folder name
-
+# ds = datastore, look for the name specifically a folder name
 `$ds=Get-DataStore -Name BASEVM`
 
-* sets up a string that says .link and appends the vm, modular way to name a vm
-
+# sets up a string that says .link and appends the vm, modular way to name a vm
 `$linkedname = "{0}.linked" -f $vm.name`
 
 ### Create the temporary VM
 
-* all variables set up in the commands above
+# all variables set up in the commands above
 
 `$linkedvm = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
 
 ### Create the Full VM
-
 `$newvm = New-VM -Name "server.2019.base.v2" -VM $linkedvm -VMHost $vmhost -Datastore $ds`
 
 ### A new Snap Shot
-
 `$newvm | new-snapshot -Name "Base"`
 
 ### Cleanup the temporary linked clone
-
 `$linkedvm | Remove-VM`
 
 ```
@@ -113,22 +105,28 @@ Get-VM
 
 # set variable for vms 
 
+# for AD
 $vmAD = Get-VM -Name 480-AD-Nydia
 
+# for FW
 $vmFW = Get-VM -Name 480-FW-Nydia
 
+# for MGMT
 $vmMGMT = Get-VM -Name 480-MGMT-Nydia
 ```
 
 
 * pull snapshots
 ```
+# for AD
 $snapshotAD = Get-Snapshot -VM $vmAD -Name "2/4"
 
+# for FW
 $snapshotFW = Get-Snapshot -VM $vmFW -Name "2/4"
 
-$snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"
 
+# for MGMT
+$snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"
 ```
 
 *  get some additional variables named
@@ -136,6 +134,7 @@ $snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"
 ```
 $vmhost = Get-VMHost -Name "192.168.3.213"
 Get-Datastore
+
 # note which one (if more than one option) has the most space - for me it was datastore2
 $ds = Get-Datastore -Name "datastore2"
 ```
