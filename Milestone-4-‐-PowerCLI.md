@@ -155,28 +155,30 @@ What I did:
 
 * temporary linked VMs
 
-`# for AD`
 
-`$linkednameAD = "{0}.linked" -f $vmAD.name`
+```
+# for AD
 
-`# for FW`
+$linkednameAD = "{0}.linked" -f $vmAD.name
 
-`$linkednameFW = "{0}.linked" -f $vmFW.name`
+# for FW
 
+$linkednameFW = "{0}.linked" -f $vmFW.name
 
-`# for MGMT `
+# for MGMT 
 
-`$linkednameMGMT = "{0}.linked" -f $vmMGMT.name`
+$linkednameMGMT = "{0}.linked" -f $vmMGMT.name
 
-`# for AD`
+# for AD
 
-`$linkedvmAD = New-VM -LinkedClone -Name $linkednameAD -VM $vmAD -ReferenceSnapshot $snapshotAD -VMHost $vmhost -Datastore $ds`
+$linkedvmAD = New-VM -LinkedClone -Name $linkednameAD -VM $vmAD -ReferenceSnapshot $snapshotAD -VMHost $vmhost -Datastore $ds
 
-`# for FW`
+# for FW
 
-`$linkedvmFW = New-VM -LinkedClone -Name $linkednameFW -VM $vmFW -ReferenceSnapshot $snapshotFW -VMHost $vmhost -Datastore $ds`
+$linkedvmFW = New-VM -LinkedClone -Name $linkednameFW -VM $vmFW -ReferenceSnapshot $snapshotFW -VMHost $vmhost -Datastore $ds
 
-`# for MGMT`
+# for MGMT
 
-`$linkedvmMGMT = New-VM -LinkedClone -Name $linkednameMGMT -VM $vmMGMT -ReferenceSnapshot $snapshotMGMT -VMHost $vmhost -Datastore $ds`
+$linkedvmMGMT = New-VM -LinkedClone -Name $linkednameMGMT -VM $vmMGMT -ReferenceSnapshot $snapshotMGMT -VMHost $vmhost -Datastore $ds
 
+```
