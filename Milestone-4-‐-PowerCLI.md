@@ -7,30 +7,19 @@ Ansible:
 
 ```
 sudo apt install sshpass python3-paramiko git
-
 sudo apt-add-repository ppa:ansible/ansible
-
 sudo apt update
-
 sudo apt install ansible
-
 ansible --version
-
 ```
 <img width="890" height="167" alt="image" src="https://github.com/user-attachments/assets/b80f3490-e2a2-43eb-874c-5ffbc62cbe0a" />
 
 ```
-
-cat >> ~/.ansible.cfg << EOF 
-                                                              
+cat >> ~/.ansible.cfg << EOF                                                             
 [defaults]
-
 host_key_checking = false
-
 EOF
-
 ```
-
 
 ### PowerCLI:
 
@@ -41,11 +30,8 @@ logout an in if you've just installed snapd, so that is added to path for curren
 
 ```
 sudo snap install powershell --classic
-
 pwsh
-
 Write-Host $PSVersionTable
-
 ```
 
 <img width="923" height="67" alt="image" src="https://github.com/user-attachments/assets/86578640-22a5-4b4c-8c7d-f700c1436552" />
@@ -59,9 +45,7 @@ Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
 Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 ```
 
-
 ***
-
 
 [GreenMountainCyber-2](https://greenmountaincyber.com/docs/topics/vmware/powercli/extracting-snapshots)
 
@@ -151,13 +135,9 @@ $snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"
 
 ```
 $vmhost = Get-VMHost -Name "192.168.3.213"
-
 Get-Datastore
-
 # note which one (if more than one option) has the most space - for me it was datastore2
-
 $ds = Get-Datastore -Name "datastore2"
-
 ```
 
 * temporary linked VMs
@@ -167,56 +147,33 @@ $ds = Get-Datastore -Name "datastore2"
 ### SET LINKED NAMES
 
 # for AD
-
 $linkednameAD = "{0}.linked" -f $vmAD.name
 
 # for FW
-
 $linkednameFW = "{0}.linked" -f $vmFW.name
 
 # for MGMT 
-
 $linkednameMGMT = "{0}.linked" -f $vmMGMT.name
 
 ### CREATE LINKED CLONE
 
 # for AD
-
 $linkedvmAD = New-VM -LinkedClone -Name $linkednameAD -VM $vmAD -ReferenceSnapshot $snapshotAD -VMHost $vmhost -Datastore $ds
 
 # for FW
-
 $linkedvmFW = New-VM -LinkedClone -Name $linkednameFW -VM $vmFW -ReferenceSnapshot $snapshotFW -VMHost $vmhost -Datastore $ds
 
 # for MGMT
-
 $linkedvmMGMT = New-VM -LinkedClone -Name $linkednameMGMT -VM $vmMGMT -ReferenceSnapshot $snapshotMGMT -VMHost $vmhost -Datastore $ds
-
 ```
 
 * create full VM
 
 ```
-
 # for AD
-
 $newvmAD = New-VM -Name "server.2019.gui" -VM $linkedvmAD -VMHost $vmhost -Datastore $ds
-
 # for FW
-
 $newvmFW = New-VM -Name "vyos.base" -VM $linkedvmFW -VMHost $vmhost -Datastore $ds
-
 # for MGMT
-
 $newvmMGMT = New-VM -Name "xubuntu.vase" -VM $linkedvmMGMT -VMHost $vmhost -Datastore $ds
-
-
-
-
-
-
-
-
-
-
 ```
