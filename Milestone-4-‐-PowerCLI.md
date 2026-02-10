@@ -77,42 +77,46 @@ Creating a full clone VM from a linked clone -
 
 <img width="422" height="65" alt="image" src="https://github.com/user-attachments/assets/f3e7d62d-ef23-4abb-8aa4-3101ea85da63" />
 
-> ### Source VM
+Base code:
+```
+### Source VM
 
-> * Stores property of VM into the variable
+* Stores property of VM into the variable
 
-> `$vm=Get-VM -Name server.2019.base`
+`$vm=Get-VM -Name server.2019.base`
 
-> * Pulls snapshot from the name of the snapshot
+* Pulls snapshot from the name of the snapshot
 
-> `$snapshot = Get-Snapshot -VM $vm -Name "Base"`
+`$snapshot = Get-Snapshot -VM $vm -Name "Base"`
 
-> * is going to store the actual ESXi host properties
+* is going to store the actual ESXi host properties
 
-> `$vmhost = Get-VMHost -Name "esxi1.range.local"`
+`$vmhost = Get-VMHost -Name "esxi1.range.local"`
 
-> * ds = datastore, look for the name specifically a folder name
+* ds = datastore, look for the name specifically a folder name
 
-> `$ds=Get-DataStore -Name BASEVM`
+`$ds=Get-DataStore -Name BASEVM`
 
-> * sets up a string that says .link and appends the vm, modular way to name a vm
+* sets up a string that says .link and appends the vm, modular way to name a vm
 
-> `$linkedname = "{0}.linked" -f $vm.name`
+`$linkedname = "{0}.linked" -f $vm.name`
 
-> ### Create the temporary VM
+### Create the temporary VM
 
-> * all variables set up in the commands above
+* all variables set up in the commands above
 
-> `$linkedvm = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
+`$linkedvm = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
 
-> ### Create the Full VM
+### Create the Full VM
 
-> `$newvm = New-VM -Name "server.2019.base.v2" -VM $linkedvm -VMHost $vmhost -Datastore $ds`
+`$newvm = New-VM -Name "server.2019.base.v2" -VM $linkedvm -VMHost $vmhost -Datastore $ds`
 
-> ### A new Snap Shot
+### A new Snap Shot
 
-> `$newvm | new-snapshot -Name "Base"`
+`$newvm | new-snapshot -Name "Base"`
 
-> ### Cleanup the temporary linked clone
+### Cleanup the temporary linked clone
 
-> `$linkedvm | Remove-VM`
+`$linkedvm | Remove-VM`
+
+```
