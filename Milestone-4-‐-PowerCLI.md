@@ -228,7 +228,7 @@ Move the base VMs to the folders and the others to PROD
 
 [GreenMountainCyber-3](https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/)
 
-Ubuntu Server Configuration
+# Ubuntu Server Configuration
 
 * Upload ISO from X drive
 
