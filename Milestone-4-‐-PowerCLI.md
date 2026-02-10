@@ -240,4 +240,26 @@ Move the base VMs to the folders and the others to PROD
 
 <img width="656" height="319" alt="image" src="https://github.com/user-attachments/assets/2aa10005-4e89-45f8-b0fc-012887b85c78" />
 
+* Fix netplan 
+
+`cd /etc/netplan`
+
+find the config file
+
+`ls`
+
+`sudo vi 00-installer-config.yaml`
+
+* remove the lines-
+
+<img width="549" height="232" alt="image" src="https://github.com/user-attachments/assets/517710bf-c0d8-46d3-b918-64bd71a1e5bd" />
+
+`sudo netplan apply`
+
+shut it downnnnnnn
+
+`shutdown -h now`
+
+
+
 
