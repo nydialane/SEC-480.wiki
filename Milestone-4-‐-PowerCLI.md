@@ -28,7 +28,7 @@ EOF
 
 ### PowerCLI:
 
-* logout an in if you've just installed snapd, so that is added to path for current user
+logout an in if you've just installed snapd, so that is added to path for current user
 
 
 * Powershell Snap
