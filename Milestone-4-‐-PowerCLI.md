@@ -176,3 +176,32 @@ $newvmFW = New-VM -Name "vyos.base" -VM $linkedvmFW -VMHost $vmhost -Datastore $
 # for MGMT
 $newvmMGMT = New-VM -Name "xubuntu.vase" -VM $linkedvmMGMT -VMHost $vmhost -Datastore $ds
 ```
+Check out VMs...nice
+
+<img width="397" height="209" alt="image" src="https://github.com/user-attachments/assets/d6a00db9-57c6-4454-8a95-528a9f614113" />
+
+* Get snapshots of the new VMs
+```
+# for AD
+$newvmAD | new-snapshot -Name "base"
+
+# for FW
+$newvmFW | new-snapshot -Name "base"
+
+# for MGMT
+$newvmMGMT | new-snapshot -Name "base"
+```
+* delete temporary VMs
+```
+# for AD
+$linkedvmAD | Remove-VM
+
+# for FW
+$linkedvmFW | Remove-VM
+
+# for MGMT
+$linkedvmMGMT | Remove-VM
+```
+
+
+
