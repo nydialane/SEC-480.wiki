@@ -127,7 +127,7 @@ What I did:
 ```
 Get-VM
 
-* set variable for vms 
+# set variable for vms 
 
 $vmAD = Get-VM -Name 480-AD-Nydia
 
@@ -135,10 +135,22 @@ $vmFW = Get-VM -Name 480-FW-Nydia
 
 $vmMGMT = Get-VM -Name 480-MGMT-Nydia
 
-* snapshot them
+# snapshot them
 
 $snapshotAD = Get-Snapshot -VM $vmAD -Name "2/4"
 
 $snapshotFW = Get-Snapshot -VM $vmFW -Name "2/4"
 
 $snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"
+
+# get some additional variables named
+
+$vmhost = Get-VMHost -Name "192.168.3.213"
+
+Get-Datastore
+
+# note which one (if more than one option) has the most space - for me it was datastore2
+
+$ds = Get-Datastore -Name "datastore2"
+
+
