@@ -1,5 +1,55 @@
-[GreenMountainCyber](https://greenmountaincyber.com/docs/topics/vmware/powercli/extracting-snapshots)
 
+## Install PowerCLI and Ansible dependencies
+
+[GreenMountainCyber-1](https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies/)
+
+Ansible:
+
+`sudo apt install sshpass python3-paramiko git`
+
+`sudo apt-add-repository ppa:ansible/ansible`
+
+`sudo apt update`
+
+`sudo apt install ansible`
+
+`ansible --version`
+
+`cat >> ~/.ansible.cfg << EOF `
+                                                              
+`[defaults]`
+
+`host_key_checking = false`
+
+`EOF`
+
+### PowerCLI:
+
+* logout an in if you've just installed snapd, so that is added to path for current user
+
+
+* Powershell Snap
+
+```
+sudo snap install powershell --classic
+
+pwsh
+
+Write-Host $PSVersionTable
+
+```
+
+* PowerCLI Libraries
+```
+Install-Module VMware.PowerCLI -Scope CurrentUser
+Get-Module VMware.PowerCLI -ListAvailable
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
+Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
+```
+* Other Useful Software
+`sudo apt install remmina onboard`
+
+[GreenMountainCyber-2](https://greenmountaincyber.com/docs/topics/vmware/powercli/extracting-snapshots)
 
 Creating a full clone VM from a linked clone -
 
