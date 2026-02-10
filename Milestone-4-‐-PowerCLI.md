@@ -217,5 +217,17 @@ Checking out VMs ... better
 
 <img width="404" height="154" alt="image" src="https://github.com/user-attachments/assets/12389254-5416-4632-aff8-2e7669332f7c" />
 
+## On VCenter:
+
+Add two new folders, PROD and BASE VMs
+
+<img width="803" height="378" alt="image" src="https://github.com/user-attachments/assets/f10ca3c3-186f-42be-9190-6fb271d09a25" />
+
+Move the base VMs to the folders and the others to PROD
+
+
+[GreenMountainCyber-3](https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/)
+
+Ubuntu Server Configuration
 
 
