@@ -58,9 +58,6 @@ Get-Module VMware.PowerCLI -ListAvailable
 Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
 Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 ```
-* Other Useful Software
-
-`sudo apt install remmina onboard`
 
 [GreenMountainCyber-2](https://greenmountaincyber.com/docs/topics/vmware/powercli/extracting-snapshots)
 
