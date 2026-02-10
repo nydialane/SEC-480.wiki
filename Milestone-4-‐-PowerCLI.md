@@ -5,23 +5,26 @@
 
 Ansible:
 
-`sudo apt install sshpass python3-paramiko git`
+```
+sudo apt install sshpass python3-paramiko git
 
-`sudo apt-add-repository ppa:ansible/ansible`
+sudo apt-add-repository ppa:ansible/ansible
 
-`sudo apt update`
+sudo apt update
 
-`sudo apt install ansible`
+sudo apt install ansible
 
-`ansible --version`
+ansible --version
 
-`cat >> ~/.ansible.cfg << EOF `
+cat >> ~/.ansible.cfg << EOF 
                                                               
-`[defaults]`
+[defaults]
 
-`host_key_checking = false`
+host_key_checking = false
 
-`EOF`
+EOF
+
+```
 
 ### PowerCLI:
 
