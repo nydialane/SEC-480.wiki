@@ -129,54 +129,54 @@ What I did:
 
 * set variable for vms 
 
-$vmAD = Get-VM -Name 480-AD-Nydia
+`$vmAD = Get-VM -Name 480-AD-Nydia`
 
-$vmFW = Get-VM -Name 480-FW-Nydia
+`$vmFW = Get-VM -Name 480-FW-Nydia`
 
-$vmMGMT = Get-VM -Name 480-MGMT-Nydia
+`$vmMGMT = Get-VM -Name 480-MGMT-Nydia`
 
 * pull snapshots
 
-$snapshotAD = Get-Snapshot -VM $vmAD -Name "2/4"
+`$snapshotAD = Get-Snapshot -VM $vmAD -Name "2/4"`
 
-$snapshotFW = Get-Snapshot -VM $vmFW -Name "2/4"
+`$snapshotFW = Get-Snapshot -VM $vmFW -Name "2/4"`
 
-$snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"
+`$snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"`
 
 *  get some additional variables named
 
-$vmhost = Get-VMHost -Name "192.168.3.213"
+`$vmhost = Get-VMHost -Name "192.168.3.213"`
 
-Get-Datastore
+`Get-Datastore`
 
 * note which one (if more than one option) has the most space - for me it was datastore2
 
-$ds = Get-Datastore -Name "datastore2"
+`$ds = Get-Datastore -Name "datastore2"`
 
 * temporary linked VMs
 
-# for AD
+`# for AD`
 
-$linkednameAD = "{0}.linked" -f $vmAD.name
+`$linkednameAD = "{0}.linked" -f $vmAD.name`
 
-# for FW
+`# for FW`
 
-$linkednameFW = "{0}.linked" -f $vmFW.name
+`$linkednameFW = "{0}.linked" -f $vmFW.name`
 
 
-# for MGMT 
+`# for MGMT `
 
-$linkednameMGMT = "{0}.linked" -f $vmMGMT.name
+`$linkednameMGMT = "{0}.linked" -f $vmMGMT.name`
 
-# for AD
+`# for AD`
 
-$linkedvmAD = New-VM -LinkedClone -Name $linkednameAD -VM $vmAD -ReferenceSnapshot $snapshotAD -VMHost $vmhost -Datastore $ds
+`$linkedvmAD = New-VM -LinkedClone -Name $linkednameAD -VM $vmAD -ReferenceSnapshot $snapshotAD -VMHost $vmhost -Datastore $ds`
 
-# for FW
+`# for FW`
 
-$linkedvmFW = New-VM -LinkedClone -Name $linkednameFW -VM $vmFW -ReferenceSnapshot $snapshotFW -VMHost $vmhost -Datastore $ds
+`$linkedvmFW = New-VM -LinkedClone -Name $linkednameFW -VM $vmFW -ReferenceSnapshot $snapshotFW -VMHost $vmhost -Datastore $ds`
 
-# for MGMT
+`# for MGMT`
 
-$linkedvmMGMT = New-VM -LinkedClone -Name $linkednameMGMT -VM $vmMGMT -ReferenceSnapshot $snapshotMGMT -VMHost $vmhost -Datastore $ds
+`$linkedvmMGMT = New-VM -LinkedClone -Name $linkednameMGMT -VM $vmMGMT -ReferenceSnapshot $snapshotMGMT -VMHost $vmhost -Datastore $ds`
 
