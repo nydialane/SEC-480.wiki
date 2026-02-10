@@ -59,16 +59,6 @@ Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
 Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 ```
 
-* define server - $vcenter="vcenter.firstname.local"
-
-```
-$vcenter="vcenter.nydia.local"
-
-Connect-VIServer -Server $vcenter
-```
-<img width="422" height="65" alt="image" src="https://github.com/user-attachments/assets/f3e7d62d-ef23-4abb-8aa4-3101ea85da63" />
-
-
 
 ***
 
@@ -83,44 +73,46 @@ Creating a full clone VM from a linked clone -
 
 `$vserver="vcenter.range.local"`
 
-`Connect-VIServer($vserver)`
+`Connect-VIServer -server $vcenter`
 
-### Source VM
+<img width="422" height="65" alt="image" src="https://github.com/user-attachments/assets/f3e7d62d-ef23-4abb-8aa4-3101ea85da63" />
 
-* Stores property of VM into the variable
+> ### Source VM
 
-`$vm=Get-VM -Name server.2019.base`
+> * Stores property of VM into the variable
 
-* Pulls snapshot from the name of the snapshot
+> `$vm=Get-VM -Name server.2019.base`
 
-`$snapshot = Get-Snapshot -VM $vm -Name "Base"`
+> * Pulls snapshot from the name of the snapshot
 
-* is going to store the actual ESXi host properties
+> `$snapshot = Get-Snapshot -VM $vm -Name "Base"`
 
-`$vmhost = Get-VMHost -Name "esxi1.range.local"`
+> * is going to store the actual ESXi host properties
 
-* ds = datastore, look for the name specifically a folder name
+> `$vmhost = Get-VMHost -Name "esxi1.range.local"`
 
-`$ds=Get-DataStore -Name BASEVM`
+> * ds = datastore, look for the name specifically a folder name
 
-* sets up a string that says .link and appends the vm, modular way to name a vm
+> `$ds=Get-DataStore -Name BASEVM`
 
-`$linkedname = "{0}.linked" -f $vm.name`
+> * sets up a string that says .link and appends the vm, modular way to name a vm
 
-### Create the temporary VM
+> `$linkedname = "{0}.linked" -f $vm.name`
 
-* all variables set up in the commands above
+> ### Create the temporary VM
 
-`$linkedvm = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
+> * all variables set up in the commands above
 
-### Create the Full VM
+> `$linkedvm = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds`
 
-`$newvm = New-VM -Name "server.2019.base.v2" -VM $linkedvm -VMHost $vmhost -Datastore $ds`
+> ### Create the Full VM
 
-### A new Snap Shot
+> `$newvm = New-VM -Name "server.2019.base.v2" -VM $linkedvm -VMHost $vmhost -Datastore $ds`
 
-`$newvm | new-snapshot -Name "Base"`
+> ### A new Snap Shot
 
-### Cleanup the temporary linked clone
+> `$newvm | new-snapshot -Name "Base"`
 
-`$linkedvm | Remove-VM`
+> ### Cleanup the temporary linked clone
+
+> `$linkedvm | Remove-VM`
