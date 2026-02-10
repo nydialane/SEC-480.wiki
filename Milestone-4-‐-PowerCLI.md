@@ -120,3 +120,25 @@ Base code:
 `$linkedvm | Remove-VM`
 
 ```
+
+
+What I did:
+
+```
+Get-VM
+
+* set variable for vms 
+
+$vmAD = Get-VM -Name 480-AD-Nydia
+
+$vmFW = Get-VM -Name 480-FW-Nydia
+
+$vmMGMT = Get-VM -Name 480-MGMT-Nydia
+
+* snapshot them
+
+$snapshotAD = Get-Snapshot -VM $vmAD -Name "2/4"
+
+$snapshotFW = Get-Snapshot -VM $vmFW -Name "2/4"
+
+$snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"
