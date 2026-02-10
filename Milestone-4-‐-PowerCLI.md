@@ -202,6 +202,20 @@ $linkedvmFW | Remove-VM
 # for MGMT
 $linkedvmMGMT | Remove-VM
 ```
+Check out VMs...bye bye
+
+<img width="406" height="166" alt="image" src="https://github.com/user-attachments/assets/d1320b13-9df4-462e-8e33-9fbb2c7a4a06" />
+
+Correcting my name typos
+```
+Get-VM -Name "server.2019.gui" | Set-VM -Name "server.2019.gui.base"
+
+Get-VM -Name "xubuntu.vase" | Set-VM -Name "xubuntu.base"
+```
+
+Checking out VMs ... better
+
+<img width="404" height="154" alt="image" src="https://github.com/user-attachments/assets/12389254-5416-4632-aff8-2e7669332f7c" />
 
 
 
