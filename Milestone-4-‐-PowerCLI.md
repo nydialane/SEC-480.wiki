@@ -124,10 +124,10 @@ Base code:
 
 What I did:
 
-```
-Get-VM
 
-# set variable for vms 
+`Get-VM`
+
+* set variable for vms 
 
 $vmAD = Get-VM -Name 480-AD-Nydia
 
@@ -135,7 +135,7 @@ $vmFW = Get-VM -Name 480-FW-Nydia
 
 $vmMGMT = Get-VM -Name 480-MGMT-Nydia
 
-# snapshot them
+* pull snapshots
 
 $snapshotAD = Get-Snapshot -VM $vmAD -Name "2/4"
 
@@ -143,14 +143,40 @@ $snapshotFW = Get-Snapshot -VM $vmFW -Name "2/4"
 
 $snapshotMGMT = Get-Snapshot -VM $vmMGMT -Name "2/4"
 
-# get some additional variables named
+*  get some additional variables named
 
 $vmhost = Get-VMHost -Name "192.168.3.213"
 
 Get-Datastore
 
-# note which one (if more than one option) has the most space - for me it was datastore2
+* note which one (if more than one option) has the most space - for me it was datastore2
 
 $ds = Get-Datastore -Name "datastore2"
 
+* temporary linked VMs
+
+# for AD
+
+$linkednameAD = "{0}.linked" -f $vmAD.name
+
+# for FW
+
+$linkednameFW = "{0}.linked" -f $vmFW.name
+
+
+# for MGMT 
+
+$linkednameMGMT = "{0}.linked" -f $vmMGMT.name
+
+# for AD
+
+$linkedvmAD = New-VM -LinkedClone -Name $linkednameAD -VM $vmAD -ReferenceSnapshot $snapshotAD -VMHost $vmhost -Datastore $ds
+
+# for FW
+
+$linkedvmFW = New-VM -LinkedClone -Name $linkednameFW -VM $vmFW -ReferenceSnapshot $snapshotFW -VMHost $vmhost -Datastore $ds
+
+# for MGMT
+
+$linkedvmMGMT = New-VM -LinkedClone -Name $linkednameMGMT -VM $vmMGMT -ReferenceSnapshot $snapshotMGMT -VMHost $vmhost -Datastore $ds
 
