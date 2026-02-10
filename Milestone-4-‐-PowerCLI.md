@@ -197,7 +197,18 @@ $linkedvmMGMT = New-VM -LinkedClone -Name $linkednameMGMT -VM $vmMGMT -Reference
 * create full VM
 
 ```
-$newvm = New-VM -Name "OSofVMYou'reMaking.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
+
+# for AD
+
+$newvmAD = New-VM -Name "server.2019.gui" -VM $linkedvmAD -VMHost $vmhost -Datastore $ds
+
+# for FW
+
+$newvmFW = New-VM -Name "vyos.base" -VM $linkedvmFW -VMHost $vmhost -Datastore $ds
+
+# for MGMT
+
+$newvmMGMT = New-VM -Name "xubuntu.vase" -VM $linkedvmMGMT -VMHost $vmhost -Datastore $ds
 
 
 
