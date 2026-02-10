@@ -59,6 +59,22 @@ Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
 Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 ```
 
+
+# define server - $vcenter="vcenter.firstname.local"
+
+```
+$vcenter="vcenter.nydia.local"
+
+Connect-VIServer -Server $vcenter
+```
+
+
+
+
+
+***
+
+
 [GreenMountainCyber-2](https://greenmountaincyber.com/docs/topics/vmware/powercli/extracting-snapshots)
 
 Creating a full clone VM from a linked clone -
