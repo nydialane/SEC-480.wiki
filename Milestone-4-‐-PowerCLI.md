@@ -59,15 +59,14 @@ Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
 Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 ```
 
-```
-# define server - $vcenter="vcenter.firstname.local"
+* define server - $vcenter="vcenter.firstname.local"
 
+```
 $vcenter="vcenter.nydia.local"
 
 Connect-VIServer -Server $vcenter
 ```
-
-
+<img width="422" height="65" alt="image" src="https://github.com/user-attachments/assets/f3e7d62d-ef23-4abb-8aa4-3101ea85da63" />
 
 
 
