@@ -198,3 +198,13 @@ Save and connect -> accept certificate
 * Check things worked 
 
 <img width="704" height="398" alt="image" src="https://github.com/user-attachments/assets/993a252d-1d4b-4fdb-9321-1ed5d76815c5" />
+
+
+* Click through defaults until this screen and fill it out
+
+<img width="1041" height="315" alt="image" src="https://github.com/user-attachments/assets/36eef271-3244-4c61-9496-8da18333a8da" />
+
+<img width="810" height="265" alt="image" src="https://github.com/user-attachments/assets/79774f48-d0df-4988-a054-5f3d674e8886" />
+
+
+
