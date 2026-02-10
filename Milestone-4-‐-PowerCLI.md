@@ -230,4 +230,14 @@ Move the base VMs to the folders and the others to PROD
 
 Ubuntu Server Configuration
 
+* Upload ISO from X drive
+
+<img width="824" height="710" alt="image" src="https://github.com/user-attachments/assets/462c892d-4c8f-4467-8fe1-da8ca3a24829" />
+
+<img width="939" height="463" alt="image" src="https://github.com/user-attachments/assets/4863ee53-29cc-4455-94d3-b00f80f5415d" />
+
+<img width="699" height="508" alt="image" src="https://github.com/user-attachments/assets/c66a9b05-c8da-4b27-94c0-48df03c14fa8" />
+
+<img width="656" height="319" alt="image" src="https://github.com/user-attachments/assets/2aa10005-4e89-45f8-b0fc-012887b85c78" />
+
 
