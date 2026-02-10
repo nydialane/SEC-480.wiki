@@ -16,6 +16,11 @@ sudo apt install ansible
 
 ansible --version
 
+```
+<img width="890" height="167" alt="image" src="https://github.com/user-attachments/assets/b80f3490-e2a2-43eb-874c-5ffbc62cbe0a" />
+
+```
+
 cat >> ~/.ansible.cfg << EOF 
                                                               
 [defaults]
@@ -25,6 +30,7 @@ host_key_checking = false
 EOF
 
 ```
+
 
 ### PowerCLI:
 
