@@ -164,6 +164,8 @@ $ds = Get-Datastore -Name "datastore2"
 
 
 ```
+### SET LINKED NAMES
+
 # for AD
 
 $linkednameAD = "{0}.linked" -f $vmAD.name
@@ -176,6 +178,8 @@ $linkednameFW = "{0}.linked" -f $vmFW.name
 
 $linkednameMGMT = "{0}.linked" -f $vmMGMT.name
 
+### CREATE LINKED CLONE
+
 # for AD
 
 $linkedvmAD = New-VM -LinkedClone -Name $linkednameAD -VM $vmAD -ReferenceSnapshot $snapshotAD -VMHost $vmhost -Datastore $ds
@@ -187,5 +191,21 @@ $linkedvmFW = New-VM -LinkedClone -Name $linkednameFW -VM $vmFW -ReferenceSnapsh
 # for MGMT
 
 $linkedvmMGMT = New-VM -LinkedClone -Name $linkednameMGMT -VM $vmMGMT -ReferenceSnapshot $snapshotMGMT -VMHost $vmhost -Datastore $ds
+
+```
+
+* create full VM
+
+```
+$newvm = New-VM -Name "OSofVMYou'reMaking.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
+
+
+
+
+
+
+
+
+
 
 ```
