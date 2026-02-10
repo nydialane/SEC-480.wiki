@@ -48,6 +48,9 @@ Write-Host $PSVersionTable
 
 ```
 
+<img width="923" height="67" alt="image" src="https://github.com/user-attachments/assets/86578640-22a5-4b4c-8c7d-f700c1436552" />
+
+
 * PowerCLI Libraries
 ```
 Install-Module VMware.PowerCLI -Scope CurrentUser
