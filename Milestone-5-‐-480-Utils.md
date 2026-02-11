@@ -25,7 +25,9 @@ Extensions Tab -> search: "powershell" -> install
 
 <img width="877" height="50" alt="image" src="https://github.com/user-attachments/assets/c811b1b2-db89-4645-88d7-d5a39ac34de6" />
 
-# Build a module (480Utils.psm1) skeleton that contains scripts to do the following...
+# Build a module (480Utils.psm1) skeleton 
+
+What it needs to do...
 
 * Create a linked or full clone
 
