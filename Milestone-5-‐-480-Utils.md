@@ -2,7 +2,7 @@
 
 [Guide](https://code.visualstudio.com/docs/setup/linux)
 
-* Using the direction, install the package
+* Using the directions, install the package
 
 <img width="800" height="573" alt="image" src="https://github.com/user-attachments/assets/69b3a9c5-0249-487a-863d-6a4f2c0290ea" />
 
@@ -13,7 +13,7 @@
 
 * Authenticate GitHub and connect
 
-* Create SEC-480 file and tie repository to that
+* Create SEC-480 folder and tie repository to that
 
 * Install the vscode powershell extension
 
@@ -46,8 +46,25 @@ What it needs to do...
 * handle errors gracefully
 
 
+## Organization 
 
+`mkdir modules`
 
+`cd modules`
+
+`mkdir 480-utils`
+
+`cd 480-utils`
+
+<img width="514" height="37" alt="image" src="https://github.com/user-attachments/assets/3f41492a-cbcf-4a75-a39c-b541283af124" />
+
+* Go in powershell and create module
+
+`pwsh`
+
+`New-ModuleManifest -Path .\480-utils.psd1 -Author 'nydialane' -CompanyName 'SEC-480-nydia' -RootModule '480-utis.psm1' -Description 'automation module for SEC-480' `
+
+`touch 480-utils.psm1`
 
 
 
