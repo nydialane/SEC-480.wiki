@@ -31,9 +31,11 @@ Extensions Tab -> search: "powershell" -> install
 
 * Gather other parameters either interactively (Read-Host) or via your configuration file
 
-> The esxi server on which this clone is to run
-> The datastore where the clone should be stored
-> It makes sense to ask the user the name of the new clone
+               * The esxi server on which this clone is to run
+
+               * The datastore where the clone should be stored
+
+               * It makes sense to ask the user the name of the new clone
 
 
 
