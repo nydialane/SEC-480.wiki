@@ -240,6 +240,25 @@ Move the base VMs to the folders and the others to PROD
 
 <img width="656" height="319" alt="image" src="https://github.com/user-attachments/assets/2aa10005-4e89-45f8-b0fc-012887b85c78" />
 
+* Click through defaults until this screen and fill it out
+
+<img width="1041" height="315" alt="image" src="https://github.com/user-attachments/assets/36eef271-3244-4c61-9496-8da18333a8da" />
+
+<img width="810" height="265" alt="image" src="https://github.com/user-attachments/assets/79774f48-d0df-4988-a054-5f3d674e8886" />
+
+* Switch to Host Device 
+
+<img width="648" height="44" alt="image" src="https://github.com/user-attachments/assets/7ce4ebc3-a804-4787-9899-c6a140e69b9c" />
+
+* Do commands to disable ipv6
+```
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+```
+
+
+
 * Fix netplan 
 
 `cd /etc/netplan`
