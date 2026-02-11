@@ -29,13 +29,23 @@ Extensions Tab -> search: "powershell" -> install
 
 * Create a linked or full clone
 
+               - a full clone should be made from the "Base Snapshot" (which implies you create a temporary linked clone)
+               - A linked clone from the "Base" snapshot
+
+
 * Gather other parameters either interactively (Read-Host) or via your configuration file
 
-               * The esxi server on which this clone is to run
+               - The esxi server on which this clone is to run
 
-               * The datastore where the clone should be stored
+               - The datastore where the clone should be stored
 
-               * It makes sense to ask the user the name of the new clone
+               - It makes sense to ask the user the name of the new clone
+
+* handle errors gracefully
+
+
+
+
 
 
 
