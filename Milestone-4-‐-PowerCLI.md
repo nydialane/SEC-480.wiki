@@ -278,13 +278,14 @@ find the config file
 shut it downnnnnnn
 
 `shutdown -h now`
-FIX DHCP:
+
+## FIX DHCP:
 
 Finish install ?? for some reason
 
 Set all devices to automatic assignment
 
-Add the firewall for some reason via AD interface
+Add the default gateway for some reason via AD interface
 
 <img width="954" height="355" alt="image" src="https://github.com/user-attachments/assets/4b8fef3d-279f-4e1f-b3c2-306a31a10060" />
 
