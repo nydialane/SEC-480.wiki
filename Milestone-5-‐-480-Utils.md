@@ -21,6 +21,11 @@ Extensions Tab -> search: "powershell" -> install
 
 <img width="350" height="473" alt="image" src="https://github.com/user-attachments/assets/51415117-fe1b-432f-ae70-c3632e7cb854" />
 
+* Configure GitHub some more
+
+<img width="877" height="50" alt="image" src="https://github.com/user-attachments/assets/c811b1b2-db89-4645-88d7-d5a39ac34de6" />
+
+
 
 
 
