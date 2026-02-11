@@ -294,7 +294,11 @@ Add the default gateway for some reason via AD interface
 
 * Show base VMs on vSphere
 
+* Show that they get an address via DHCP
+
+
 * Do a sample run of the new ubuntu server 
+
 ```
 $vserver="vcenter.range.local"
 Connect-VIServer -server $vcenter
@@ -304,4 +308,3 @@ $vmhost = Get-VMHost -Name "192.168.3.213"
 $linkednameUS = "{0}.linked" -f $vmUS.name
 $linkedvmUS = New-VM -LinkedClone -Name $linkednameUS -VM $vmUS -ReferenceSnapshot $snapshotUS -VMHost $vmhost -Datastore $ds
 ```
-
