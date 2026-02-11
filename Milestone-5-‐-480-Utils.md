@@ -11,8 +11,15 @@
 <img width="441" height="219" alt="image" src="https://github.com/user-attachments/assets/f8379a0b-7763-41b8-8ca6-e6c2c2355da6" />
 
 
-Authenticate GitHub and connect
+* Authenticate GitHub and connect
 
-Create SEC-480 file and tie repository to that
+* Create SEC-480 file and tie repository to that
+
+* Install the vscode powershell extension
+
+Extensions Tab -> search: "powershell" -> install
+
+<img width="350" height="473" alt="image" src="https://github.com/user-attachments/assets/51415117-fe1b-432f-ae70-c3632e7cb854" />
+
 
 
