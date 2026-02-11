@@ -261,5 +261,17 @@ shut it downnnnnnn
 `shutdown -h now`
 
 
+# Deliverables:
 
+
+* Do a sample run of the new ubuntu server 
+```
+$vserver="vcenter.range.local"
+Connect-VIServer -server $vcenter
+$vmUS = Get-VM -Name “Ubuntu Server”
+$snapshotUS = Get-Snapshot -VM $vmUS -Name "2/4"
+$vmhost = Get-VMHost -Name "192.168.3.213"
+$linkednameUS = "{0}.linked" -f $vmUS.name
+$linkedvmUS = New-VM -LinkedClone -Name $linkednameUS -VM $vmUS -ReferenceSnapshot $snapshotUS -VMHost $vmhost -Datastore $ds
+```
 
