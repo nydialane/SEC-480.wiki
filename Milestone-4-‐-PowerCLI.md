@@ -263,6 +263,7 @@ shut it downnnnnnn
 
 # Deliverables:
 
+* Show base VMs on vSphere
 
 * Do a sample run of the new ubuntu server 
 ```
