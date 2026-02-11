@@ -25,6 +25,17 @@ Extensions Tab -> search: "powershell" -> install
 
 <img width="877" height="50" alt="image" src="https://github.com/user-attachments/assets/c811b1b2-db89-4645-88d7-d5a39ac34de6" />
 
+# Build a module (480Utils.psm1) skeleton that contains scripts to do the following...
+
+* Create a linked or full clone
+
+* Gather other parameters either interactively (Read-Host) or via your configuration file
+
+> The esxi server on which this clone is to run
+> The datastore where the clone should be stored
+> It makes sense to ask the user the name of the new clone
+
+
 
 
 
