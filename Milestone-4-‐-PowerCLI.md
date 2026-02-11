@@ -55,7 +55,7 @@ Creating a full clone VM from a linked clone -
 
 ### Connect
 
-`$vserver="vcenter.range.local"`
+`$vcenter="vcenter.range.local"`
 
 `Connect-VIServer -server $vcenter`
 
@@ -300,7 +300,7 @@ Add the default gateway for some reason via AD interface
 * Do a sample run of the new ubuntu server 
 
 ```
-$vserver="vcenter.range.local"
+$vcenter="vcenter.range.local"
 Connect-VIServer -server $vcenter
 $vmUS = Get-VM -Name “Ubuntu Server”
 $snapshotUS = Get-Snapshot -VM $vmUS -Name "2/4"
