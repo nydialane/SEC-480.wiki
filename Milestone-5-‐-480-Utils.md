@@ -1,0 +1,14 @@
+# vscode install 
+
+[Guide](https://code.visualstudio.com/docs/setup/linux)
+
+* Using the direction, install the package
+
+<img width="800" height="573" alt="image" src="https://github.com/user-attachments/assets/69b3a9c5-0249-487a-863d-6a4f2c0290ea" />
+
+* its installed...yay!
+
+<img width="441" height="219" alt="image" src="https://github.com/user-attachments/assets/f8379a0b-7763-41b8-8ca6-e6c2c2355da6" />
+
+
+
