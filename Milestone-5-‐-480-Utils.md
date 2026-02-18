@@ -46,7 +46,7 @@ What it needs to do...
 * handle errors gracefully
 
 
-## Organization 
+## Organization/Building
 
 `mkdir modules`
 
@@ -81,8 +81,14 @@ What it needs to do...
 
 <img width="366" height="49" alt="image" src="https://github.com/user-attachments/assets/54fd869e-bc4f-40a0-bc05-4da9f6ea728e" />
 
+* create new function to connect to server
 
+<img width="775" height="245" alt="image" src="https://github.com/user-attachments/assets/16cc32b2-72b6-44f5-8c67-0cd67ea09aff" />
 
+* run it with vcenter server info and log in
+* try again, it should say already connected
+
+<img width="599" height="161" alt="image" src="https://github.com/user-attachments/assets/717628e7-f8e4-4a01-a1b2-09de97a782ba" />
 
 
 
