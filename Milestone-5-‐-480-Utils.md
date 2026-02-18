@@ -71,6 +71,16 @@ What it needs to do...
 
 <img width="498" height="161" alt="image" src="https://github.com/user-attachments/assets/4259b4e4-534c-4f19-b076-fd6bb0bf4a82" />
 
+* Import module
+
+<img width="1056" height="35" alt="image" src="https://github.com/user-attachments/assets/5617b3c1-5579-4ea9-8c46-4954e54a6d53" />
+
+* restart vscode
+
+* call the banner
+
+<img width="366" height="49" alt="image" src="https://github.com/user-attachments/assets/54fd869e-bc4f-40a0-bc05-4da9f6ea728e" />
+
 
 
 
