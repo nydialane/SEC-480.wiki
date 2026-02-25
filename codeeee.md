@@ -1,19 +1,10 @@
 
 
 ```
-     $vcenterServer = Read-Host "Enter vCenter server [$defaultEsxi]"
-    if ([string]::IsNullOrWhiteSpace($vcenterServer)) {
-        $vcenterServer = $defaultEsxi
-    }
-
-    # Connect to vCenter via your 480connect function
-    try {
-        480connect -server $vcenterServer
-    }
-    catch {
-        Write-Host "Failed to connect to vCenter '$vcenterServer': $($_.Exception.Message)" -ForegroundColor Red
+     # Validate that the ESXi host exists
+    $esxiObj = Get-VMHost -Name $vmhost -ErrorAction SilentlyContinue
+    if (-not $esxiObj) {
+        Write-Host "ESXi host '$vmhost' not found in vCenter." -ForegroundColor Red
         return
     }
-
-
 ```
