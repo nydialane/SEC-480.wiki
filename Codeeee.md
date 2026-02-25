@@ -1,4 +1,5 @@
 ```
+
 # Connects to serverr and validates connection
 function 480connect([string] $server)
 {
@@ -124,16 +125,47 @@ function cloner([string] $config_path)
     $snapshot = $config.default_snapshot
     $network = $config.default_network
 
-    # allow server override
+   # allow server override
     $user_server = Read-Host "What server would you like to connect to? [$server]"
     if ([string]::IsNullOrWhiteSpace($user_server)) {
         $user_server = $server
     }
-    #connects to vceneter
+   #connects to vceneter
     480connect -server $user_server
+   
+    # allpw ESXi override
+  $user_esxi = Read-Host "Enter ESXi host [$esxi]"
+  if ([string]::IsNullOrWhiteSpace($user_esxi)) {
+    $user_esxi = $esxi
+  }
 
+# Allow datastore override
+$user_datastore = Read-Host "Enter datastore [$datastore]"
+if ([string]::IsNullOrWhiteSpace($user_datastore)) {
+    $user_datastore = $datastore
+}
     # Select VM
     $selected_vm = select-vm -folder $folder
+
+   # validate snapshot exists
+do {
+    $user_snapshot = Read-Host "What snapshot would you like to use? [$snapshot]"
+
+    # if enter is input, use default
+    if ([string]::IsNullOrWhiteSpace($user_snapshot)) {
+        $user_snapshot = $snapshot
+    }
+
+    # attempt to retrieve snapshot from selected VM
+    $snapshot_test = Get-Snapshot -VM $selected_vm -Name $user_snapshot -ErrorAction SilentlyContinue
+
+    if (-not $snapshot_test) {
+        Write-Host "Snapshot '$user_snapshot' not found on VM '$($selected_vm.Name)'" -ForegroundColor DarkRed
+    }
+
+} while (-not $snapshot_test)
+
+Write-Host "Using snapshot '$user_snapshot'" -ForegroundColor Green
       
     try {
 
@@ -164,9 +196,9 @@ function cloner([string] $config_path)
             $newvm = New-VM -LinkedClone `
                             -Name $new_vm_name `
                             -VM $selected_vm `
-                            -ReferenceSnapshot $snapshot `
-                            -VMHost $esxi `
-                            -Datastore $datastore `
+                            -ReferenceSnapshot $user_snapshot `
+                            -VMHost $user_esxi `
+                            -Datastore $user_datastore `
                             -ErrorAction Stop
 
             $newvm | New-Snapshot -Name "base" -ErrorAction Stop
@@ -184,16 +216,16 @@ function cloner([string] $config_path)
             $linkedvm = New-VM -LinkedClone `
                                -Name $tempName `
                                -VM $selected_vm `
-                               -ReferenceSnapshot $snapshot `
-                               -VMHost $esxi `
-                               -Datastore $datastore `
+                               -ReferenceSnapshot $user_snapshot `
+                               -VMHost $user_esxi `
+                               -Datastore $user_datastore `
                                -ErrorAction Stop
 
             # create full clone from temporary VM
             $newvm = New-VM -Name $new_vm_name `
                             -VM $linkedvm `
-                            -VMHost $esxi `
-                            -Datastore $datastore `
+                            -VMHost $user_esxi `
+                            -Datastore $user_datastore `
                             -ErrorAction Stop
 
             $newvm | New-Snapshot -Name "base" -ErrorAction Stop
@@ -210,5 +242,4 @@ function cloner([string] $config_path)
     }
     
 }
-
 ```
