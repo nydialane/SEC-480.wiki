@@ -1,17 +1,7 @@
 ```
-# Try to cast to integer safely
-try {
-    $index = [int]$selection
-}
-catch {
-    Write-Host "Invalid selection. Must be a number." -ForegroundColor DarkRed
-    return
-}
+[vyos]
+10.0.17.103 hostname=blue13-fw mac=00:50:56:bf:7e:9a wan_ip=10.0.17.200 lan_ip=10.0.5.2 network=10.0.5.0/24 nameserver=10.0.17.4 gateway=10.0.17.2
 
-# Validate range
-if ($index -lt 1 -or $index -gt $vms.Count) {
-    Write-Host "Invalid VM selection. Number out of range." -ForegroundColor DarkRed
-    return
-}
-
+[vyos:vars]
+ansible_python_interpreter=/usr/bin/python3
 ```
