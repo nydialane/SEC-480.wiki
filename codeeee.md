@@ -1,7 +1,10 @@
 ```
-# Convert input to integer
-if (-not [int]::TryParse($selection, [ref]$index)) {
-    Write-Host "Invalid VM selection. Must be a number." -ForegroundColor DarkRed
+# Try to cast to integer safely
+try {
+    $index = [int]$selection
+}
+catch {
+    Write-Host "Invalid selection. Must be a number." -ForegroundColor DarkRed
     return
 }
 
@@ -10,6 +13,5 @@ if ($index -lt 1 -or $index -gt $vms.Count) {
     Write-Host "Invalid VM selection. Number out of range." -ForegroundColor DarkRed
     return
 }
-
 
 ```
