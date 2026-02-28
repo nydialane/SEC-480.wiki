@@ -1,127 +1,87 @@
 ```
 function Set-Network {
 
-    # -------------------------------------------
-    # Get all VMs and sort alphabetically
-    # -------------------------------------------
-    $vms = Get-VM | Sort-Object Name
+    # --- Step 1: Retrieve all VMs ---
+    $vms = Get-VM
 
-    # If no VMs exist, stop function
+    # Handle empty vCenter
     if (-not $vms) {
-        Write-Host "No VMs found." -ForegroundColor DarkRed
+        Write-Host "No VMs found in vCenter." -ForegroundColor DarkRed
         return
     }
 
-    # -------------------------------------------
-    # Display numbered list of VMs
-    # -------------------------------------------
-    Write-Host ""
+    # --- Step 2: Display VMs for selection ---
     Write-Host "Available VMs:" -ForegroundColor Cyan
-
     for ($i = 0; $i -lt $vms.Count; $i++) {
         Write-Host "[$($i+1)] $($vms[$i].Name)"
     }
 
-    # Prompt user to select VM
-    $vmSelection = Read-Host "Select VM by number"
+    # Prompt user to pick a VM by number
+    $selection = Read-Host "Select a VM by number"
 
-    # Validate selection is numeric and in range
-    if (-not ($vmSelection -as [int]) -or
-        $vmSelection -lt 1 -or
-        $vmSelection -gt $vms.Count) {
-
+    # --- Step 3: Validate VM selection ---
+    if (-not ($selection -as [int]) -or $selection -lt 1 -or $selection -gt $vms.Count) {
         Write-Host "Invalid VM selection." -ForegroundColor DarkRed
         return
     }
 
-    # Get selected VM object
-    $vm = $vms[$vmSelection - 1]
+    $vm = $vms[$selection - 1]
 
-    # -------------------------------------------
-    # Retrieve all network adapters on the VM
-    # -------------------------------------------
-    $adapters = Get-NetworkAdapter -VM $vm
+    # --- Step 4: Retrieve all network adapters on the selected VM ---
+    $adapters = Get-NetworkAdapter -VM $vm -ErrorAction SilentlyContinue
 
-    # If no adapters exist, stop
-    if (-not $adapters) {
-        Write-Host "No network adapters found on VM." -ForegroundColor DarkRed
+    if (-not $adapters -or $adapters.Count -eq 0) {
+        Write-Host "No network adapters found on VM '$($vm.Name)'." -ForegroundColor DarkRed
         return
     }
 
-    # -------------------------------------------
-    # Display numbered list of adapters
-    # -------------------------------------------
-    Write-Host ""
-    Write-Host "Network Adapters on $($vm.Name):" -ForegroundColor Cyan
+    # --- Step 5: Display all available networks ---
+    $networks = Get-VirtualNetwork
 
-    for ($i = 0; $i -lt $adapters.Count; $i++) {
-        Write-Host "[$($i+1)] $($adapters[$i].Name) - $($adapters[$i].NetworkName)"
-    }
-
-    # Prompt user to select adapter
-    $adapterSelection = Read-Host "Select adapter by number"
-
-    # Validate adapter selection
-    if (-not ($adapterSelection -as [int]) -or
-        $adapterSelection -lt 1 -or
-        $adapterSelection -gt $adapters.Count) {
-
-        Write-Host "Invalid adapter selection." -ForegroundColor DarkRed
+    if (-not $networks -or $networks.Count -eq 0) {
+        Write-Host "No networks found in vCenter." -ForegroundColor DarkRed
         return
     }
 
-    # Get selected adapter object
-    $adapter = $adapters[$adapterSelection - 1]
-
-    # -------------------------------------------
-    # Get available networks (Portgroups)
-    # Scoped to the VM's host for accuracy
-    # -------------------------------------------
-    $networks = Get-VirtualPortGroup -VMHost $vm.VMHost | Sort-Object Name
-
-    if (-not $networks) {
-        Write-Host "No networks found." -ForegroundColor DarkRed
-        return
-    }
-
-    # -------------------------------------------
-    # Display numbered list of available networks
-    # -------------------------------------------
-    Write-Host ""
     Write-Host "Available Networks:" -ForegroundColor Cyan
-
-    for ($i = 0; $i -lt $networks.Count; $i++) {
-        Write-Host "[$($i+1)] $($networks[$i].Name)"
+    for ($j = 0; $j -lt $networks.Count; $j++) {
+        Write-Host "[$($j+1)] $($networks[$j].Name)"
     }
 
-    # Prompt user to select network
-    $networkSelection = Read-Host "Select network by number"
+    # --- Step 6: Loop through each adapter and allow user to set network ---
+    foreach ($adapter in $adapters) {
 
-    # Validate network selection
-    if (-not ($networkSelection -as [int]) -or
-        $networkSelection -lt 1 -or
-        $networkSelection -gt $networks.Count) {
+        Write-Host ""
+        Write-Host "Adapter '$($adapter.Name)' on VM '$($vm.Name)'" -ForegroundColor Yellow
 
-        Write-Host "Invalid network selection." -ForegroundColor DarkRed
-        return
+        # Prompt user to pick network
+        $netSelection = Read-Host "Select network number to assign to this adapter"
+
+        # Validate network selection
+        if (-not ($netSelection -as [int]) -or $netSelection -lt 1 -or $netSelection -gt $networks.Count) {
+            Write-Host "Invalid network selection. Skipping adapter '$($adapter.Name)'." -ForegroundColor DarkRed
+            continue
+        }
+
+        $selectedNetwork = $networks[$netSelection - 1]
+
+        # --- Step 7: Try to set the network (runtime error handling) ---
+        try {
+            Set-NetworkAdapter `
+                -NetworkAdapter $adapter `
+                -NetworkName $selectedNetwork.Name `
+                -Confirm:$false -ErrorAction Stop
+
+            Write-Host "Adapter '$($adapter.Name)' successfully set to network '$($selectedNetwork.Name)'." -ForegroundColor Green
+        }
+        catch {
+            Write-Host "Failed to set adapter '$($adapter.Name)' to network '$($selectedNetwork.Name)'." -ForegroundColor DarkRed
+            Write-Host $_.Exception.Message -ForegroundColor DarkRed
+        }
     }
 
-    # Get selected network
-    $selectedNetwork = $networks[$networkSelection - 1]
-
-    # -------------------------------------------
-    # Apply the network change to selected adapter
-    # -------------------------------------------
-    Set-NetworkAdapter `
-        -NetworkAdapter $adapter `
-        -NetworkName $selectedNetwork.Name `
-        -Confirm:$false
-
-    # -------------------------------------------
-    # Confirmation output
-    # -------------------------------------------
     Write-Host ""
-    Write-Host "Adapter '$($adapter.Name)' on VM '$($vm.Name)' successfully set to network '$($selectedNetwork.Name)'." -ForegroundColor Green
+    Write-Host "Network assignment process complete for VM '$($vm.Name)'." -ForegroundColor Green
 }
 
 ```
