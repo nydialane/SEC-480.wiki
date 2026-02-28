@@ -3,54 +3,80 @@ function Start-480VM {
 
     Connect-480VIServer
 
-    $vmName = Read-Host "Enter VM name to start"
+    $vms = Get-VM
 
-    if ([string]::IsNullOrWhiteSpace($vmName)) {
-        Write-Host "VM name cannot be empty." -ForegroundColor DarkRed
+    if (-not $vms) {
+        Write-Host "No VMs found." -ForegroundColor DarkRed
         return
     }
 
-    $vm = Get-VM -Name $vmName -ErrorAction SilentlyContinue
+    Write-Host ""
+    Write-Host "Available VMs:" -ForegroundColor Cyan
 
-    if (-not $vm) {
-        Write-Host "VM '$vmName' not found." -ForegroundColor DarkRed
+    for ($i = 0; $i -lt $vms.Count; $i++) {
+        Write-Host "[$($i+1)] $($vms[$i].Name) - $($vms[$i].PowerState)"
+    }
+
+    $selection = Read-Host "Select VM number to start"
+
+    if (-not ($selection -as [int]) -or 
+        $selection -lt 1 -or 
+        $selection -gt $vms.Count) {
+
+        Write-Host "Invalid selection." -ForegroundColor DarkRed
         return
     }
+
+    $vm = $vms[$selection - 1]
 
     if ($vm.PowerState -eq "PoweredOn") {
-        Write-Host "VM '$vmName' is already powered on." -ForegroundColor Yellow
+        Write-Host "VM '$($vm.Name)' is already powered on." -ForegroundColor Yellow
     }
     else {
         Start-VM -VM $vm -Confirm:$false
-        Write-Host "VM '$vmName' started successfully." -ForegroundColor Green
+        Write-Host "VM '$($vm.Name)' started successfully." -ForegroundColor Green
     }
 }
 
 ```
 
 ```
-function Stop-480VM {
+function Start-480VM {
 
-    $vmName = Read-Host "Enter name of VM you would like to stop"
+    Connect-480VIServer
 
-    if ([string]::IsNullOrWhiteSpace($vmName)) {
-        Write-Host "VM name cannot be empty." -ForegroundColor DarkRed
-        
-    }
+    $vms = Get-VM
 
-    $vm = Get-VM -Name $vmName -ErrorAction SilentlyContinue
-
-    if (-not $vm) {
-        Write-Host "VM '$vmName' not found." -ForegroundColor DarkRed
+    if (-not $vms) {
+        Write-Host "No VMs found." -ForegroundColor DarkRed
         return
     }
 
-    if ($vm.PowerState -eq "PoweredOff") {
-        Write-Host "VM '$vmName' is already powered off." -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "Available VMs:" -ForegroundColor Cyan
+
+    for ($i = 0; $i -lt $vms.Count; $i++) {
+        Write-Host "[$($i+1)] $($vms[$i].Name) - $($vms[$i].PowerState)"
+    }
+
+    $selection = Read-Host "Select VM number to start"
+
+    if (-not ($selection -as [int]) -or 
+        $selection -lt 1 -or 
+        $selection -gt $vms.Count) {
+
+        Write-Host "Invalid selection." -ForegroundColor DarkRed
+        return
+    }
+
+    $vm = $vms[$selection - 1]
+
+    if ($vm.PowerState -eq "PoweredOn") {
+        Write-Host "VM '$($vm.Name)' is already powered on." -ForegroundColor Yellow
     }
     else {
-        Stop-VM -VM $vm -Confirm:$false
-        Write-Host "VM '$vmName' stopped successfully." -ForegroundColor Green
+        Start-VM -VM $vm -Confirm:$false
+        Write-Host "VM '$($vm.Name)' started successfully." -ForegroundColor Green
     }
 }
 
