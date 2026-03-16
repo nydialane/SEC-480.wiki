@@ -8,6 +8,6 @@
 
 * create new files
 
-  * vyos-config.yml
-  * config.boot.j2
+  * [vyos-config.yml](https://github.com/nydialane/SEC-480/blob/main/ansible/vyos-config.yml)
+  * [config.boot.j2](https://github.com/nydialane/SEC-480/blob/main/ansible/vyos/config.boot.j2)
 
