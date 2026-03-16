@@ -6,3 +6,8 @@
 
 <img width="294" height="364" alt="image" src="https://github.com/user-attachments/assets/67855ab4-be31-48a8-b2b7-fc86a77be8de" />
 
+* create new files
+
+  * vyos-config.yml
+  * config.boot.j2
+
