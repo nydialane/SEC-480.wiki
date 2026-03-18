@@ -39,7 +39,7 @@ Check that there is a proper connection by doing nslookup against the box
 
 On the "Set up vCenter Server VM" 
 
-Tiny deployment -> Select datastore 
+Small (DO NOT DO Tiny deployment) -> Select datastore 
 
 * datastore2
 * Enable Thin Disk Mode
