@@ -16,3 +16,6 @@
 
 <img width="1073" height="783" alt="image" src="https://github.com/user-attachments/assets/b5e6a4de-aad2-4e5d-bde5-e8a916b1c8c5" />
 
+
+
+# 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
