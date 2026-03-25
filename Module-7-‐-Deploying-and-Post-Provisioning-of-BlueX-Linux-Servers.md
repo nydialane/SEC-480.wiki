@@ -10,3 +10,6 @@
 
 <img width="551" height="505" alt="image" src="https://github.com/user-attachments/assets/c48e2e4f-509a-4a99-800a-bc566a62f164" />
 
+* install the ISO!
+
+* create root password then install
