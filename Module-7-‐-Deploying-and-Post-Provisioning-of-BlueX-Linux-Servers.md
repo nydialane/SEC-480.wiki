@@ -8,6 +8,5 @@
 
 * upload a new ISO to datastore2 - [minimal ISO](https://rockylinux.org/download)
 
-<img width="573" height="503" alt="image" src="https://github.com/user-attachments/assets/9290680f-1b6e-4653-af10-f31c64b548fc" />
-
+<img width="551" height="505" alt="image" src="https://github.com/user-attachments/assets/c48e2e4f-509a-4a99-800a-bc566a62f164" />
 
