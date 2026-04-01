@@ -31,3 +31,14 @@ chmod +x rhel-sealer.sh
 
 
 # 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
+
+
+* a static route on 480-fw such that 480-WAN traffic destined to the BLUE network IP space (10.0.5.0/24) is routed to the fw-blue1's eth0 interface
+
+* I had already done this previously but if it wasn't then you'd run this on 480-fw:
+
+```
+set protocols static route 10.0.5.0/24 next-hop 10.0.17.200
+```
+
+
