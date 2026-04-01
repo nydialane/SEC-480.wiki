@@ -28,6 +28,8 @@ chmod +x rhel-sealer.sh
 ./rhel-sealer.sh
 ```
 
+* set it back to automatic 
+
 
 
 # 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
@@ -40,5 +42,8 @@ chmod +x rhel-sealer.sh
 ```
 set protocols static route 10.0.5.0/24 next-hop 10.0.17.200
 ```
+
+* Using an ansible playbook, create the DHCP pool on fw-blue1
+
 
 
