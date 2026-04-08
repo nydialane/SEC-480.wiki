@@ -65,3 +65,12 @@ sudo apt install ansible
 ansible-playbook -i blue13-fw-vars.yml dhcp-blue13.yaml
 ```
 
+* ran into some errors
+
+<img width="1079" height="240" alt="image" src="https://github.com/user-attachments/assets/da12a3d8-a75b-43db-976c-87ed63608930" />
+
+* install pip
+
+```
+sudo apt install python3-pip
+```
