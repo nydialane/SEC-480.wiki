@@ -74,3 +74,6 @@ ansible-playbook -i blue13-fw-vars.yml dhcp-blue13.yaml
 ```
 sudo apt install python3-pip
 ```
+
+* I had to run as non sudo and ssh to create a known connection
+
