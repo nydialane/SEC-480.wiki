@@ -98,4 +98,8 @@ Your ansible playbook should do the following:
 
 * change the dhcp ip address to static (10.0.5.10,11,12)
 
+***
 
+* create new rocky.yml
+
+[rocky yml file](url)
