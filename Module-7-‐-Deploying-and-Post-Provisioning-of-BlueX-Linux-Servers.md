@@ -84,3 +84,18 @@ sudo apt install python3-pip
 * turn them on - check that they got a DHCP IP
 
 <img width="688" height="1064" alt="image" src="https://github.com/user-attachments/assets/132ee05f-46d0-4fe4-8667-b2fa05de49d4" />
+
+
+# 7.3 Post Provisioning Rocky-1-3 with Ansible
+
+Your ansible playbook should do the following:
+
+* add a public key for the deployer user
+
+* create a sudoers drop-in file for no password elevation to root by deployer
+
+* change the hostname
+
+* change the dhcp ip address to static (10.0.5.10,11,12)
+
+
