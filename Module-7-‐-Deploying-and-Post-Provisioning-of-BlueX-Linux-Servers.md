@@ -45,5 +45,11 @@ set protocols static route 10.0.5.0/24 next-hop 10.0.17.200
 
 * Using an ansible playbook, create the DHCP pool on fw-blue1
 
+* firstly make a inventory file for fwblue
 
+[inventory file](https://github.com/nydialane/SEC-480/blob/main/ansible/inventories/blue13-fw-vars.yml)
+
+* dhcp playbook for 50-100 pool
+
+[dhcp playbook](https://github.com/nydialane/SEC-480/blob/main/ansible/dhcp-blue13.yaml)
 
