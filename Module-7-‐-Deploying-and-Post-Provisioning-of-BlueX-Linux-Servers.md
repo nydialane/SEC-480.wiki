@@ -53,3 +53,9 @@ set protocols static route 10.0.5.0/24 next-hop 10.0.17.200
 
 [dhcp playbook](https://github.com/nydialane/SEC-480/blob/main/ansible/dhcp-blue13.yaml)
 
+* run the playbook
+
+```
+ansible-playbook -i fw-blue.yaml dhcp-blue.yaml
+```
+
