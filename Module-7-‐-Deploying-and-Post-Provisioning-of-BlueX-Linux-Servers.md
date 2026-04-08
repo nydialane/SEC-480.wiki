@@ -80,3 +80,7 @@ sudo apt install python3-pip
 * NOW make 3 rocky linux linked clones using 480 utils
 
 <img width="1430" height="872" alt="image" src="https://github.com/user-attachments/assets/385394c0-a362-4724-bb11-90963ee1e5e2" />
+
+* turn them on - check that they got a DHCP IP
+
+<img width="688" height="1064" alt="image" src="https://github.com/user-attachments/assets/132ee05f-46d0-4fe4-8667-b2fa05de49d4" />
