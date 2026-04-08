@@ -53,6 +53,12 @@ set protocols static route 10.0.5.0/24 next-hop 10.0.17.200
 
 [dhcp playbook](https://github.com/nydialane/SEC-480/blob/main/ansible/dhcp-blue13.yaml)
 
+* install ansible
+
+```
+sudo apt install ansible
+```
+
 * run the playbook
 
 ```
