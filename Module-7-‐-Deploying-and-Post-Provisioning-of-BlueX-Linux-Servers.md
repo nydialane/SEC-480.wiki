@@ -77,3 +77,6 @@ sudo apt install python3-pip
 
 * I had to run as non sudo and ssh to create a known connection
 
+* NOW make 3 rocky linux linked clones using 480 utils
+
+<img width="1430" height="872" alt="image" src="https://github.com/user-attachments/assets/385394c0-a362-4724-bb11-90963ee1e5e2" />
