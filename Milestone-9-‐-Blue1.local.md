@@ -8,6 +8,10 @@
 
 <img width="380" height="83" alt="image" src="https://github.com/user-attachments/assets/691b982f-6c47-430e-9f24-6054dfc792cf" />
 
+* connect it to the blue network adapter
+
+<img width="544" height="179" alt="image" src="https://github.com/user-attachments/assets/d0ac9b4e-711f-4145-b0b3-d90b5b43bdd8" />
+
 
 * new function for static IP assignment
 
@@ -70,19 +74,10 @@ function Set-WindowsIP {
         Invoke-VMScript -VM $vm -ScriptText $script -GuestCredential $guestCred -ScriptType Powershell -ErrorAction Stop
 
         Write-Host "Static IP set successfully on $($vm.Name)!" -ForegroundColor Green
-        Write-Host -ForegroundColor Black -BackgroundColor Green "✓ CONFIG COMPLETE ✓"
+        Write-Host -ForegroundColor Black -BackgroundColor Green "CONFIG COMPLETE"
     }
     catch {
         Write-Host "Error setting static IP: $($_.Exception.Message)" -ForegroundColor DarkRed
     }
-}
-```
-
-
-```
-elseif ($choice -eq 7){
-    $valid = $true
-    Write-Host -BackgroundColor Green -ForegroundColor Blue "Starting set Windows static IP process..."
-    Set-WindowsIP
 }
 ```
