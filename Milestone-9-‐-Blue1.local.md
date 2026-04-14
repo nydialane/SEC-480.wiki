@@ -77,3 +77,12 @@ function Set-WindowsIP {
     }
 }
 ```
+
+
+```
+elseif ($choice -eq 7){
+    $valid = $true
+    Write-Host -BackgroundColor Green -ForegroundColor Blue "Starting set Windows static IP process..."
+    Set-WindowsIP
+}
+```
