@@ -56,25 +56,19 @@ function Set-WindowsIP {
         $guestCred = New-Object System.Management.Automation.PSCredential($guestUser, $guestPass)
 
         # get network details
-        $interface = Read-Host "Enter interface name (e.g. Ethernet0)"
         $ip = Read-Host "Enter IP address"
         $mask = Read-Host "Enter subnet mask"
         $gateway = Read-Host "Enter gateway"
-        $dns1 = Read-Host "Enter primary DNS"
-        $dns2 = Read-Host "Enter secondary DNS (optional)"
 
-        # build netsh commands
+        # build netsh command for Ethernet0
+        $interface = "Ethernet0"
         $script = "netsh interface ipv4 set address `"$interface`" static $ip $mask $gateway"
-        $script += "`r`nnetsh interface ipv4 set dns `"$interface`" static $dns1"
-        if ($dns2 -and $dns2 -ne "") {
-            $script += "`r`nnetsh interface ipv4 add dns `"$interface`" $dns2 index=2"
-        }
 
         # run script inside VM
         Invoke-VMScript -VM $vm -ScriptText $script -GuestCredential $guestCred -ScriptType Powershell -ErrorAction Stop
 
         Write-Host "Static IP set successfully on $($vm.Name)!" -ForegroundColor Green
-        Write-Host -ForegroundColor Black -BackgroundColor Green "CONFIG COMPLETE"
+        Write-Host -ForegroundColor Black -BackgroundColor Green "✓ CONFIG COMPLETE ✓"
     }
     catch {
         Write-Host "Error setting static IP: $($_.Exception.Message)" -ForegroundColor DarkRed
