@@ -1,4 +1,20 @@
 ```
+[WARNING]: Unable to parse /home/champuser/SEC-480/ansible/inventory.ini as an inventory source
+[WARNING]: No inventory was parsed, only implicit localhost is available
+[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
+[ERROR]: 'loop' is not a valid attribute for a Block
+Origin: /home/champuser/SEC-480/ansible/playbook_ad.yml:48:7
+
+46       vars:
+47         pw: "{{ lookup('ansible.builtin.password', '/ansible/output/' ~ user.username ~ '.pwd length=16 chars=asci...
+48       loop: "{{ users_data.list }}"
+         ^ column 7
+
+
+```
+
+
+```
 
 ---
 - name: Configure file server and shares
