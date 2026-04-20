@@ -13,26 +13,29 @@
     password_log: "./output/passwords.csv"
 
   tasks:
-
     - name: Ensure output dir exists
       delegate_to: localhost
-      file:
-        path: ./output
+      ansible.builtin.file:
+        path: /ansible/output
         state: directory
+        mode: "0700"
 
     - name: Read CSV
-      community.general.read_csv:
+      ansible.builtin.read_csv:
         path: "{{ csv_file }}"
       register: users_data
+      delegate_to: localhost
 
     - name: Extract unique groups
-      set_fact:
-        unique_groups: "{{ users_data.list | map(attribute='group') | unique }}"
+      ansible.builtin.set_fact:
+        unique_groups: "{{ users_data.list | map(attribute='group') | unique | list }}"
 
     - name: Create AD groups
-      ansible.windows.win_domain_group:
+      microsoft.ad.group:
         name: "{{ item }}"
         path: "{{ groups_ou }}"
+        scope: global
+        category: security
         state: present
       loop: "{{ unique_groups }}"
       vars:
@@ -41,28 +44,34 @@
         ansible_connection: winrm
 
     - name: Create users
+      vars:
+        pw: "{{ lookup('ansible.builtin.password', '/ansible/output/' ~ user.username ~ '.pwd length=16 chars=ascii_letters,digits,_.-') }}"
       loop: "{{ users_data.list }}"
       loop_control:
         loop_var: user
-      vars:
-        pw: "{{ lookup('password', '/dev/null length=16 chars=ascii_letters,digits') }}"
       block:
-
         - name: Create AD user
-          ansible.windows.win_domain_user:
+          microsoft.ad.user:
             name: "{{ user.username }}"
             password: "{{ pw }}"
             path: "{{ accounts_ou }}"
             groups:
               - "{{ user.group }}"
+            enabled: true
+            update_password: on_create
             state: present
+          vars:
+            ansible_user: "{{ ad_user }}"
+            ansible_password: "{{ ad_password }}"
+            ansible_connection: winrm
 
-        - name: Save password (testing only)
+        - name: Save password for testing only
           delegate_to: localhost
-          lineinfile:
+          ansible.builtin.lineinfile:
             path: "{{ password_log }}"
             create: yes
             line: "{{ user.username }},{{ pw }}"
+            mode: "0600"
 ```
 
 
