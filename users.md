@@ -1,4 +1,72 @@
 ```
+- name: Create AD Users and Groups
+  hosts: windows_dc
+  gather_facts: no
+
+  vars_files:
+    - vault.yml
+
+  vars:
+    csv_file: users.csv
+    accounts_ou: "OU=accounts,DC=yourdomain,DC=local"
+    groups_ou: "OU=groups,OU=accounts,DC=yourdomain,DC=local"
+    password_log: "./output/passwords.csv"
+
+  tasks:
+
+    - name: Ensure output dir exists
+      delegate_to: localhost
+      file:
+        path: ./output
+        state: directory
+
+    - name: Read CSV
+      community.general.read_csv:
+        path: "{{ csv_file }}"
+      register: users_data
+
+    - name: Extract unique groups
+      set_fact:
+        unique_groups: "{{ users_data.list | map(attribute='group') | unique }}"
+
+    - name: Create AD groups
+      ansible.windows.win_domain_group:
+        name: "{{ item }}"
+        path: "{{ groups_ou }}"
+        state: present
+      loop: "{{ unique_groups }}"
+      vars:
+        ansible_user: "{{ ad_user }}"
+        ansible_password: "{{ ad_password }}"
+        ansible_connection: winrm
+
+    - name: Create users
+      loop: "{{ users_data.list }}"
+      loop_control:
+        loop_var: user
+      vars:
+        pw: "{{ lookup('password', '/dev/null length=16 chars=ascii_letters,digits') }}"
+      block:
+
+        - name: Create AD user
+          ansible.windows.win_domain_user:
+            name: "{{ user.username }}"
+            password: "{{ pw }}"
+            path: "{{ accounts_ou }}"
+            groups:
+              - "{{ user.group }}"
+            state: present
+
+        - name: Save password (testing only)
+          delegate_to: localhost
+          lineinfile:
+            path: "{{ password_log }}"
+            create: yes
+            line: "{{ user.username }},{{ pw }}"
+```
+
+
+```
 user_id,username,group,breed
 1,user1,cats,Siamese
 2,user2,cats,Persian
