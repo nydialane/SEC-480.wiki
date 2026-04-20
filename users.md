@@ -1,27 +1,11 @@
 ```
-- name: Create AD user
-  microsoft.ad.user:
-    name: "{{ user.username }}"
-    password: "{{ pw }}"
-    path: "{{ accounts_ou }}"
-    groups:
-      - "{{ user.group }}"
-    enabled: true
-    update_password: on_create
-    state: present
+- name: Create users
+  ansible.builtin.include_tasks: create_user.yml
+  loop: "{{ users_data.list }}"
+  loop_control:
+    loop_var: user
   vars:
-    ansible_user: "{{ ad_user }}"
-    ansible_password: "{{ ad_password }}"
-    ansible_connection: winrm
-
-- name: Save password for testing only
-  delegate_to: localhost
-  ansible.builtin.lineinfile:
-    path: "{{ password_log }}"
-    create: yes
-    line: "{{ user.username }},{{ pw }}"
-    mode: "0600"
-
+    pw: "{{ lookup('ansible.builtin.password', '/ansible/output/' ~ user.username ~ '.pwd length=16 chars=ascii_letters,digits') }}"
 ```
 
 
