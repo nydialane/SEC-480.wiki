@@ -1,6 +1,6 @@
 ```
 - name: Create AD Users and Groups
-  hosts: windows_dc
+  hosts: dc-blue1
   gather_facts: no
 
   vars_files:
@@ -8,8 +8,8 @@
 
   vars:
     csv_file: users.csv
-    accounts_ou: "OU=accounts,DC=yourdomain,DC=local"
-    groups_ou: "OU=groups,OU=accounts,DC=yourdomain,DC=local"
+    accounts_ou: "OU=accounts,DC=BLUE1.local,DC=local"
+    groups_ou: "OU=groups,OU=accounts,DC=BLUE1.local,DC=local"
     password_log: "./output/passwords.csv"
 
   tasks:
