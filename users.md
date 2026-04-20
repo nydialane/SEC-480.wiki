@@ -1,15 +1,26 @@
 ```
-[WARNING]: Unable to parse /home/champuser/SEC-480/ansible/inventory.ini as an inventory source
-[WARNING]: No inventory was parsed, only implicit localhost is available
-[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
-[ERROR]: 'loop' is not a valid attribute for a Block
-Origin: /home/champuser/SEC-480/ansible/playbook_ad.yml:48:7
+- name: Create AD user
+  microsoft.ad.user:
+    name: "{{ user.username }}"
+    password: "{{ pw }}"
+    path: "{{ accounts_ou }}"
+    groups:
+      - "{{ user.group }}"
+    enabled: true
+    update_password: on_create
+    state: present
+  vars:
+    ansible_user: "{{ ad_user }}"
+    ansible_password: "{{ ad_password }}"
+    ansible_connection: winrm
 
-46       vars:
-47         pw: "{{ lookup('ansible.builtin.password', '/ansible/output/' ~ user.username ~ '.pwd length=16 chars=asci...
-48       loop: "{{ users_data.list }}"
-         ^ column 7
-
+- name: Save password for testing only
+  delegate_to: localhost
+  ansible.builtin.lineinfile:
+    path: "{{ password_log }}"
+    create: yes
+    line: "{{ user.username }},{{ pw }}"
+    mode: "0600"
 
 ```
 
